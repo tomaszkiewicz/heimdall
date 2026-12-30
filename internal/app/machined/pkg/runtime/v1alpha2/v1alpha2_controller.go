@@ -644,6 +644,7 @@ func (ctrl *Controller) Run(ctx context.Context, drainer *runtime.Drainer) error
 		&secrets.TrustedRootsController{},
 		&secrets.TrustdController{},
 		&secrets.DiscoveryServiceController{},
+		&secrets.NodeMetricsController{},
 		&security.ImageVerificationConfigController{},
 		&security.TUFTrustedRootController{},
 		&siderolink.ConfigController{
