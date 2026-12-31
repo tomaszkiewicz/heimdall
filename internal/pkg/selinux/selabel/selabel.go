@@ -60,6 +60,8 @@ type LabelDirectory struct {
 	Diagnostics Label `yaml:"diagnostics"`
 	// NodeAPI is the label of nodeapi, the server of the node.heimdallos.dev API group.
 	NodeAPI Label `yaml:"nodeapi"`
+	// EtcdBackup is the label of etcd-backup, which uploads encrypted etcd snapshots.
+	EtcdBackup Label `yaml:"etcd_backup"`
 	// SysContainerd is the label of the system containerd.
 	SysContainerd Label `yaml:"sys_containerd"`
 	// PodContainerd is the label of the CRI containerd.
@@ -174,6 +176,8 @@ type LabelDirectory struct {
 	EtcdPKI Label `yaml:"etcd_pki"`
 	// EtcdData is the label of the data directory of etcd.
 	EtcdData Label `yaml:"etcd_data"`
+	// EtcdBackupData is the label of the encrypted etcd snapshots that wait for their upload.
+	EtcdBackupData Label `yaml:"etcd_backup_data"`
 
 	// DiscoverydRuntime is the label of the directory with the certificate and key of discoveryd.
 	DiscoverydRuntime Label `yaml:"discoveryd_runtime"`
@@ -212,6 +216,7 @@ var labels = LabelDirectory{
 	Dashboard:              process("dashboard_t"),
 	Diagnostics:            process("diagnostics_t"),
 	NodeAPI:                process("nodeapi_t"),
+	EtcdBackup:             process("etcd_backup_t"),
 	SysContainerd:          process("sys_containerd_t"),
 	PodContainerd:          process("pod_containerd_t"),
 	Apid:                   process("apid_t"),
@@ -269,8 +274,9 @@ var labels = LabelDirectory{
 	KubeSchedulerConfig:         file("kube_scheduler_config_t"),
 	KubeSchedulerSecret:         file("kube_scheduler_secret_t"),
 
-	EtcdPKI:  file("etcd_pki_t"),
-	EtcdData: file("etcd_data_t"),
+	EtcdPKI:        file("etcd_pki_t"),
+	EtcdData:       file("etcd_data_t"),
+	EtcdBackupData: file("etcd_backup_data_t"),
 
 	DiscoverydRuntime: file("discoveryd_runtime_t"),
 	DiscoverydData:    file("discoveryd_data_t"),

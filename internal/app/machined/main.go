@@ -33,6 +33,7 @@ import (
 	"github.com/siderolabs/talos/internal/app/dashboard"
 	"github.com/siderolabs/talos/internal/app/diagnostics"
 	"github.com/siderolabs/talos/internal/app/discoveryd"
+	"github.com/siderolabs/talos/internal/app/etcdbackup"
 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/emergency"
 	v1alpha1runtime "github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1"
@@ -463,6 +464,10 @@ func main() {
 		return
 	case "diagnostics":
 		diagnostics.Main()
+
+		return
+	case constants.EtcdBackupProcessID:
+		etcdbackup.Main()
 
 		return
 	case "modprobe":
