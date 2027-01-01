@@ -399,6 +399,16 @@ func (container *Container) UnattendedInstallConfig() config.UnattendedInstallCo
 	return matching[0]
 }
 
+// NodeMetricsConfig implements config.Config interface.
+func (container *Container) NodeMetricsConfig() config.NodeMetricsConfig {
+	matching := findMatchingDocs[config.NodeMetricsConfig](container.documents)
+	if len(matching) == 0 {
+		return nil
+	}
+
+	return matching[0]
+}
+
 // ShutdownConfig implements config.Config interface.
 func (container *Container) ShutdownConfig() config.ShutdownConfig {
 	matching := findMatchingDocs[config.ShutdownConfig](container.documents)
@@ -1080,6 +1090,16 @@ func (container *Container) K8sTalosAPIAccessConfig() config.K8sTalosAPIAccessCo
 	return nil
 }
 
+// K8sMachineCAConfig implements config.Config interface.
+func (container *Container) K8sMachineCAConfig() config.K8sMachineCAConfig {
+	matching := findMatchingDocs[config.K8sMachineCAConfig](container.documents)
+	if len(matching) > 0 {
+		return matching[0]
+	}
+
+	return nil
+}
+
 // EtcdCAConfig implements config.Config interface.
 func (container *Container) EtcdCAConfig() config.EtcdCAConfig {
 	matching := findMatchingDocs[config.EtcdCAConfig](container.documents)
@@ -1103,6 +1123,16 @@ func (container *Container) EtcdMemberConfig() config.EtcdMemberConfig {
 
 	if container.v1alpha1Config != nil {
 		return container.v1alpha1Config.EtcdMemberConfig()
+	}
+
+	return nil
+}
+
+// EtcdBackupConfig implements config.Config interface.
+func (container *Container) EtcdBackupConfig() config.EtcdBackupConfig {
+	matching := findMatchingDocs[config.EtcdBackupConfig](container.documents)
+	if len(matching) > 0 {
+		return matching[0]
 	}
 
 	return nil

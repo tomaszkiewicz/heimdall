@@ -68,11 +68,12 @@ type Config interface { //nolint:interfacebloat
 	K8sExternalManifestConfigs() []K8sExternalManifestConfig
 	K8sKubePrismConfig() K8sKubePrismConfig
 	K8sTalosAPIAccessConfig() K8sTalosAPIAccessConfig
+	K8sMachineCAConfig() K8sMachineCAConfig
 
 	// - etcd:
 	EtcdCAConfig() EtcdCAConfig
 	EtcdMemberConfig() EtcdMemberConfig
-
+	EtcdBackupConfig() EtcdBackupConfig
 	// - containers:
 	ContainerConfigs() []ContainerConfig
 
@@ -120,4 +121,5 @@ type Config interface { //nolint:interfacebloat
 	UnattendedInstallConfig() UnattendedInstallConfig
 	SecurityProfileConfig() SecurityProfileConfig
 	ShutdownConfig() ShutdownConfig
+	NodeMetricsConfig() NodeMetricsConfig
 }
